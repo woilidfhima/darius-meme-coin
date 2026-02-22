@@ -1,0 +1,132 @@
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Copy } from "lucide-react";
+import { useState } from "react";
+
+export default function DariusCoinWebsite() {
+  const [copied, setCopied] = useState(false);
+  const contract = "0xYOURTOKENADDRESSHERE";
+
+  const copyAddress = async () => {
+    await navigator.clipboard.writeText(contract);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-black via-zinc-900 to-black text-white">
+      {/* NAV */}
+      <nav className="max-w-6xl mx-auto px-6 py-6 flex justify-between items-center">
+        <h1 className="text-2xl font-bold">$DARIUS</h1>
+        <div className="flex gap-4">
+          <a href="#buy">Buy</a>
+          <a href="#story">Lore</a>
+          <a href="#chart">Chart</a>
+          <a href="#roadmap">Roadmap</a>
+        </div>
+      </nav>
+
+      {/* HERO */}
+      <section className="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-10 items-center">
+        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}>
+          <h1 className="text-6xl font-extrabold">DARIUS COIN</h1>
+          <p className="mt-6 text-lg text-zinc-300">
+            In crypto, runners panic sell. Legends hold.
+            Darius executes dips and dunks pumps.
+          </p>
+
+          <div className="mt-6 flex gap-4">
+            <Button asChild className="rounded-2xl px-6 py-6 text-lg">
+              <a href="https://dexscreener.com/your-token" target="_blank">BUY $DARIUS</a>
+            </Button>
+            <Button variant="outline" onClick={copyAddress} className="rounded-2xl px-6 py-6 text-lg flex gap-2">
+              <Copy size={18} /> {copied ? "Copied" : "Copy Contract"}
+            </Button>
+          </div>
+
+          <p className="mt-4 text-zinc-500 break-all">{contract}</p>
+        </motion.div>
+
+        <motion.img
+          src="/hero-darius.png"
+          alt="Darius Meme"
+          className="rounded-3xl shadow-2xl"
+          initial={{ scale: 0.9, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+        />
+      </section>
+
+      {/* STORY */}
+      <section id="story" className="max-w-5xl mx-auto px-6 py-20">
+        <h2 className="text-4xl font-bold mb-8">The Degen Lore</h2>
+        <p className="text-zinc-300 text-lg leading-relaxed">
+          When the market turned red, traders fled.
+          Charts collapsed. Memecoins died.
+          But one warrior stayed.
+        </p>
+        <p className="text-zinc-300 text-lg leading-relaxed mt-6">
+          Darius discovered the ultimate alpha:
+          Never chase. Never panic. Execute volatility.
+          Every candle is a battle. Every pump a victory.
+        </p>
+      </section>
+
+      {/* LIVE CHART */}
+      <section id="chart" className="max-w-6xl mx-auto px-6 py-20">
+        <h2 className="text-4xl font-bold mb-8">Live Battle Chart</h2>
+        <div className="rounded-3xl overflow-hidden border border-zinc-800">
+          <iframe
+            src="https://dexscreener.com/your-token"
+            className="w-full h-[600px]"
+          />
+        </div>
+      </section>
+
+      {/* TOKENOMICS */}
+      <section className="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-3 gap-6">
+        {[
+          { title: "Supply", text: "1,000,000,000 $DARIUS" },
+          { title: "Tax", text: "0% Buy / 0% Sell" },
+          { title: "Liquidity", text: "Locked Forever" },
+        ].map((item, i) => (
+          <Card key={i} className="bg-zinc-900 border-zinc-800 rounded-2xl">
+            <CardHeader>
+              <CardTitle>{item.title}</CardTitle>
+            </CardHeader>
+            <CardContent className="text-zinc-300">{item.text}</CardContent>
+          </Card>
+        ))}
+      </section>
+
+      {/* ROADMAP */}
+      <section id="roadmap" className="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-4 gap-6">
+        {[
+          "Token Launch",
+          "Degen Army Formation",
+          "Listings & Raids",
+          "Moon Domination",
+        ].map((step, i) => (
+          <Card key={i} className="bg-zinc-900 border-zinc-800 rounded-2xl">
+            <CardContent className="py-10 text-center text-zinc-300">{step}</CardContent>
+          </Card>
+        ))}
+      </section>
+
+      {/* SOCIALS */}
+      <section className="text-center py-20">
+        <h2 className="text-4xl font-bold mb-6">Join The Army</h2>
+        <div className="flex justify-center gap-6">
+          <Button asChild><a href="#">Twitter</a></Button>
+          <Button asChild><a href="#">Telegram</a></Button>
+          <Button asChild><a href="#">Discord</a></Button>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="text-center py-10 border-t border-zinc-800 text-zinc-500">
+        <p>$DARIUS — Cut the heads of the runners.</p>
+      </footer>
+    </div>
+  );
+}
